@@ -7,8 +7,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { CartProvider } from '@/contexts/cart-context';
 
 export const metadata: Metadata = {
-  title: 'Zivanka Fertilizer Sales App',
-  description: 'Your one-stop shop for quality fertilizers.',
+  title: 'Aplikasi Penjualan Pupuk Zivanka',
+  description: 'Toko serba ada untuk pupuk berkualitas.',
 };
 
 export default function RootLayout({
@@ -17,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

@@ -18,7 +18,7 @@ export function Header() {
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Sprout className="h-6 w-6 text-primary" />
           <span className="hidden font-bold sm:inline-block font-headline">
-            Zivanka Fertilizer
+            Pupuk Zivanka
           </span>
         </Link>
         <nav className="flex items-center gap-4 text-sm lg:gap-6">
@@ -26,7 +26,7 @@ export function Header() {
             href="/"
             className="transition-colors hover:text-foreground/80 text-foreground"
           >
-            Products
+            Produk
           </Link>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-2">
@@ -37,12 +37,12 @@ export function Header() {
                 {cartCount > 0 && (
                   <Badge variant="destructive" className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full p-1 text-xs">{cartCount}</Badge>
                 )}
-                <span className="sr-only">Shopping Cart</span>
+                <span className="sr-only">Keranjang Belanja</span>
               </Button>
             </SheetTrigger>
             <SheetContent className="flex w-full flex-col pr-0 sm:max-w-lg">
               <SheetHeader className="px-6">
-                <SheetTitle>Shopping Cart</SheetTitle>
+                <SheetTitle>Keranjang Belanja</SheetTitle>
               </SheetHeader>
               <Separator />
               {cartItems.length > 0 ? (
@@ -56,7 +56,7 @@ export function Header() {
                           </div>
                           <div className="flex-1">
                             <h4 className="font-semibold">{item.product.name}</h4>
-                            <p className="text-sm text-muted-foreground">${item.product.price.toFixed(2)}</p>
+                            <p className="text-sm text-muted-foreground">Rp{item.product.price.toFixed(2).replace('.', ',')}</p>
                             <div className="mt-2 flex items-center gap-2">
                               <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.product.id, item.quantity - 1)}><Minus className="h-3 w-3" /></Button>
                               <span className="w-6 text-center">{item.quantity}</span>
@@ -64,7 +64,7 @@ export function Header() {
                             </div>
                           </div>
                           <div className="flex flex-col items-end justify-between self-stretch">
-                            <p className="font-semibold">${(item.product.price * item.quantity).toFixed(2)}</p>
+                            <p className="font-semibold">Rp{(item.product.price * item.quantity).toFixed(2).replace('.', ',')}</p>
                             <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground" onClick={() => removeFromCart(item.product.id)}><X className="h-4 w-4"/></Button>
                           </div>
                         </div>
@@ -76,10 +76,10 @@ export function Header() {
                     <div className="w-full space-y-4">
                       <div className="flex justify-between font-bold text-lg">
                         <span>Subtotal</span>
-                        <span>${cartTotal.toFixed(2)}</span>
+                        <span>Rp{cartTotal.toFixed(2).replace('.', ',')}</span>
                       </div>
                       <Button asChild className="w-full" style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}}>
-                        <Link href="/checkout">Proceed to Checkout</Link>
+                        <Link href="/checkout">Lanjutkan ke Checkout</Link>
                       </Button>
                     </div>
                   </SheetFooter>
@@ -87,7 +87,7 @@ export function Header() {
               ) : (
                 <div className="flex h-full flex-col items-center justify-center space-y-2">
                     <ShoppingCart className="h-12 w-12 text-muted-foreground" />
-                  <p className="text-muted-foreground">Your cart is empty.</p>
+                  <p className="text-muted-foreground">Keranjang Anda kosong.</p>
                 </div>
               )}
             </SheetContent>
@@ -95,7 +95,7 @@ export function Header() {
           <Button asChild variant="ghost" size="icon">
             <Link href="/account">
               <User className="h-5 w-5" />
-              <span className="sr-only">Account</span>
+              <span className="sr-only">Akun</span>
             </Link>
           </Button>
         </div>

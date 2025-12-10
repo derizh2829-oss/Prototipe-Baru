@@ -12,8 +12,8 @@ import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 
 const formSchema = z.object({
-  email: z.string().email({ message: "Please enter a valid email address." }),
-  password: z.string().min(1, { message: "Password is required." }),
+  email: z.string().email({ message: "Silakan masukkan alamat email yang valid." }),
+  password: z.string().min(1, { message: "Kata sandi wajib diisi." }),
 });
 
 export default function LoginPage() {
@@ -31,8 +31,8 @@ export default function LoginPage() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "Login Successful",
-      description: "Redirecting to your account...",
+      title: "Login Berhasil",
+      description: "Mengarahkan ke akun Anda...",
     });
     router.push('/account');
   }
@@ -41,8 +41,8 @@ export default function LoginPage() {
     <div className="container flex min-h-[calc(100vh-13rem)] items-center justify-center py-12">
       <Card className="w-full max-w-md shadow-lg">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-headline">Welcome Back</CardTitle>
-          <CardDescription>Enter your credentials to access your account</CardDescription>
+          <CardTitle className="text-2xl font-headline">Selamat Datang Kembali</CardTitle>
+          <CardDescription>Masukkan kredensial Anda untuk mengakses akun Anda</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -54,7 +54,7 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="you@example.com" {...field} />
+                      <Input placeholder="anda@contoh.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -65,7 +65,7 @@ export default function LoginPage() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel>Kata Sandi</FormLabel>
                     <FormControl>
                       <Input type="password" placeholder="••••••••" {...field} />
                     </FormControl>
@@ -74,14 +74,14 @@ export default function LoginPage() {
                 )}
               />
               <Button type="submit" className="w-full" style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}}>
-                Log In
+                Masuk
               </Button>
             </form>
           </Form>
           <div className="mt-4 text-center text-sm">
-            Don&apos;t have an account?{" "}
+            Belum punya akun?{" "}
             <Link href="/signup" className="underline text-primary hover:text-primary/80">
-              Sign up
+              Daftar
             </Link>
           </div>
         </CardContent>

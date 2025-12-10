@@ -19,8 +19,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const handleAddToCart = () => {
     addToCart(product);
     toast({
-      title: "Added to cart",
-      description: `${product.name} has been added to your shopping cart.`,
+      title: "Ditambahkan ke keranjang",
+      description: `${product.name} telah ditambahkan ke keranjang belanja Anda.`,
     });
   };
   
@@ -43,10 +43,10 @@ export function ProductCard({ product }: ProductCardProps) {
         <CardDescription className="mt-2 text-base">{product.description}</CardDescription>
       </CardContent>
       <CardFooter className="p-6 pt-0 flex justify-between items-center bg-card">
-        <p className="text-xl font-bold text-primary">${product.price.toFixed(2)}</p>
+        <p className="text-xl font-bold text-primary">Rp{product.price.toFixed(2).replace('.', ',')}</p>
         <Button onClick={handleAddToCart} style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}}>
           <ShoppingCart className="mr-2 h-4 w-4"/>
-          Add to Cart
+          Tambah ke Keranjang
         </Button>
       </CardFooter>
     </Card>

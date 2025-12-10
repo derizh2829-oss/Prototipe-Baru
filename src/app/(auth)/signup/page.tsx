@@ -12,9 +12,9 @@ import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 
 const formSchema = z.object({
-  name: z.string().min(1, { message: "Name is required." }),
-  email: z.string().email({ message: "Please enter a valid email address." }),
-  password: z.string().min(8, { message: "Password must be at least 8 characters." }),
+  name: z.string().min(1, { message: "Nama wajib diisi." }),
+  email: z.string().email({ message: "Silakan masukkan alamat email yang valid." }),
+  password: z.string().min(8, { message: "Kata sandi minimal harus 8 karakter." }),
 });
 
 export default function SignUpPage() {
@@ -33,8 +33,8 @@ export default function SignUpPage() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "Account Created",
-      description: "You have successfully signed up. Please log in.",
+      title: "Akun Dibuat",
+      description: "Anda telah berhasil mendaftar. Silakan masuk.",
     });
     router.push('/login');
   }
@@ -43,8 +43,8 @@ export default function SignUpPage() {
     <div className="container flex min-h-[calc(100vh-13rem)] items-center justify-center py-12">
       <Card className="w-full max-w-md shadow-lg">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-headline">Create an Account</CardTitle>
-          <CardDescription>Join our community of growers</CardDescription>
+          <CardTitle className="text-2xl font-headline">Buat Akun</CardTitle>
+          <CardDescription>Bergabunglah dengan komunitas petani kami</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -54,7 +54,7 @@ export default function SignUpPage() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>Nama Lengkap</FormLabel>
                     <FormControl>
                       <Input placeholder="John Doe" {...field} />
                     </FormControl>
@@ -69,7 +69,7 @@ export default function SignUpPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="you@example.com" {...field} />
+                      <Input placeholder="anda@contoh.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -80,7 +80,7 @@ export default function SignUpPage() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel>Kata Sandi</FormLabel>
                     <FormControl>
                       <Input type="password" placeholder="••••••••" {...field} />
                     </FormControl>
@@ -89,14 +89,14 @@ export default function SignUpPage() {
                 )}
               />
               <Button type="submit" className="w-full" style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}}>
-                Sign Up
+                Daftar
               </Button>
             </form>
           </Form>
           <div className="mt-4 text-center text-sm">
-            Already have an account?{" "}
+            Sudah punya akun?{" "}
             <Link href="/login" className="underline text-primary hover:text-primary/80">
-              Log in
+              Masuk
             </Link>
           </div>
         </CardContent>

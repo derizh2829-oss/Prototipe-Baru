@@ -14,10 +14,10 @@ import {z} from 'genkit';
 const PersonalizedFertilizerRecommendationsInputSchema = z.object({
   purchaseHistory: z
     .string()
-    .describe('The customer purchase history, as a JSON string.'),
+    .describe('Riwayat pembelian pelanggan, sebagai string JSON.'),
   browsingHistory: z
     .string()
-    .describe('The customer browsing history, as a JSON string.'),
+    .describe('Riwayat penjelajahan pelanggan, sebagai string JSON.'),
 });
 
 export type PersonalizedFertilizerRecommendationsInput = z.infer<
@@ -27,7 +27,7 @@ export type PersonalizedFertilizerRecommendationsInput = z.infer<
 const PersonalizedFertilizerRecommendationsOutputSchema = z.object({
   recommendations: z
     .string()
-    .describe('Personalized fertilizer recommendations, as a JSON string.'),
+    .describe('Rekomendasi pupuk yang dipersonalisasi, sebagai string JSON.'),
 });
 
 export type PersonalizedFertilizerRecommendationsOutput = z.infer<
@@ -44,14 +44,14 @@ const prompt = ai.definePrompt({
   name: 'personalizedFertilizerRecommendationsPrompt',
   input: {schema: PersonalizedFertilizerRecommendationsInputSchema},
   output: {schema: PersonalizedFertilizerRecommendationsOutputSchema},
-  prompt: `You are an expert in fertilizer recommendations.
+  prompt: `Anda adalah seorang ahli dalam rekomendasi pupuk.
 
-  Based on the customer's purchase history and browsing history, provide personalized fertilizer recommendations.
+  Berdasarkan riwayat pembelian dan riwayat penjelajahan pelanggan, berikan rekomendasi pupuk yang dipersonalisasi.
 
-  Purchase History: {{{purchaseHistory}}}
-  Browsing History: {{{browsingHistory}}}
+  Riwayat Pembelian: {{{purchaseHistory}}}
+  Riwayat Penjelajahan: {{{browsingHistory}}}
 
-  Return the recommendations as a JSON string.
+  Kembalikan rekomendasi sebagai string JSON.
   `,
 });
 

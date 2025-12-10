@@ -7,10 +7,10 @@ export default function Home() {
     <div className="container mx-auto px-4 py-8">
       <section className="text-center mb-12">
         <h1 className="text-4xl font-bold font-headline tracking-tight lg:text-5xl">
-          Nourish Your Growth
+          Suburkan Pertumbuhan Anda
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Find the perfect fertilizer to help your plants thrive.
+          Temukan pupuk yang sempurna untuk membantu tanaman Anda tumbuh subur.
         </p>
       </section>
       

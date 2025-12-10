@@ -63,7 +63,7 @@ export function RecommendationTool() {
 
     } catch (e) {
       console.error(e);
-      setError('Failed to get recommendations. Please try again later.');
+      setError('Gagal mendapatkan rekomendasi. Silakan coba lagi nanti.');
     } finally {
       setIsLoading(false);
     }
@@ -72,22 +72,22 @@ export function RecommendationTool() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Personalized Recommendations</CardTitle>
+        <CardTitle>Rekomendasi Personal</CardTitle>
         <CardDescription>
-          Let our AI expert suggest the best products for you based on your activity.
+          Biarkan ahli AI kami menyarankan produk terbaik untuk Anda berdasarkan aktivitas Anda.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 border rounded-lg bg-card-foreground/5">
           <div className="flex-1">
-            <h4 className="font-semibold">How it works</h4>
+            <h4 className="font-semibold">Cara kerjanya</h4>
             <p className="text-sm text-muted-foreground">
-              We analyze your (mock) purchase and browsing history to find products that match your needs. Click the button to see your personalized list.
+              Kami menganalisis riwayat pembelian dan penjelajahan (contoh) Anda untuk menemukan produk yang sesuai dengan kebutuhan Anda. Klik tombol untuk melihat daftar personal Anda.
             </p>
           </div>
           <Button onClick={handleGetRecommendations} disabled={isLoading} style={{backgroundColor: 'hsl(var(--accent))', color: 'hsl(var(--accent-foreground))'}} className="w-full sm:w-auto">
             {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-            {isLoading ? 'Generating...' : 'Get Recommendations'}
+            {isLoading ? 'Menghasilkan...' : 'Dapatkan Rekomendasi'}
           </Button>
         </div>
         
@@ -95,14 +95,14 @@ export function RecommendationTool() {
         
         {recommendations.length > 0 && (
           <div className="space-y-8">
-            <h3 className="text-2xl font-bold text-center font-headline">Recommended For You</h3>
+            <h3 className="text-2xl font-bold text-center font-headline">Direkomendasikan Untuk Anda</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {recommendations.map(product => (
                 <div key={product.id} className="flex flex-col">
                     <ProductCard product={product} />
                     <div className="border border-t-0 rounded-b-lg p-3 bg-card/50 -mt-1 flex-grow">
                         <p className="text-sm text-muted-foreground">
-                          <strong className='text-foreground'>Reason:</strong> {reasons[product.id]}
+                          <strong className='text-foreground'>Alasan:</strong> {reasons[product.id]}
                         </p>
                     </div>
                 </div>
